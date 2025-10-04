@@ -56,6 +56,15 @@ public class Developer {
     }
 
     @Override
+    public String toString() {
+        return "Developer{" +
+                "name='" + name + '\'' +
+                ", enrolledContent=" + enrolledContent +
+                ", finishedContent=" + finishedContent +
+                '}';
+    }
+
+    @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Developer developer = (Developer) o;
