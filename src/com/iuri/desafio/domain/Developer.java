@@ -9,13 +9,27 @@ public class Developer {
     private Set<Content> enrolledContent = new LinkedHashSet<>();
     private Set<Content> finishedContent = new LinkedHashSet<>();
 
-    public void enrollOnBootcamp(Bootcamp bootcamp){}
-
-    public void advance(){
-
+    public void enrollOnBootcamp(Bootcamp bootcamp) {
+        enrolledContent.addAll(bootcamp.getContents());
+        bootcamp.getEnrolledDevs().add(this);
     }
 
-    public void calculateXP(){}
+    public void advance() {
+        var content = enrolledContent.stream().findFirst();
+        if (content.isEmpty()) {
+            System.out.println("Você não está matriculado no Bootcamp.");
+            return;
+        }
+        content.ifPresent(value -> finishedContent.add(value));
+        content.ifPresent(value -> enrolledContent.remove(value));
+    }
+
+    public double calculateTotalXP() {
+        return finishedContent
+                .stream()
+                .mapToDouble(Content::calculateXP)
+                .sum();
+    }
 
     public Set<Content> getFinishedContent() {
         return finishedContent;
